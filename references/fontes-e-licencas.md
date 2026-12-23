@@ -2,7 +2,7 @@
 
 | Material | Situação |
 |---|---|
-| Saans (`fontes/Saans-TRIAL-*`) | Versão de teste de uma fonte comercial. Serve para estudo. Para uso com clientes, compre a licença web ou troque a fonte. Não publique os arquivos em repositório aberto. |
+| Saans (`fontes/Saans-TRIAL-*`) | Versão de teste de uma fonte comercial. Serve para estudo. Para uso com clientes, compre a licença web ou troque a fonte. A presença dos arquivos aqui não dá direito de uso nem de redistribuição. |
 | Bodoni Moda, Great Vibes, Bebas Neue, Fraunces, Caveat, Syncopate | Licença SIL Open Font. O texto de cada licença está em `fontes/` e vai junto no HTML final. |
 | Ícones Lucide | Licença em `marcas/LICENSE-Lucide.txt`. |
 | Google, Meta, Instagram, LinkedIn e WhatsApp | Marcas de seus donos, usadas para identificar os canais. |

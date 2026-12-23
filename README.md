@@ -12,7 +12,7 @@ Skill para criar propostas comerciais animadas em HTML, no estilo da apresentaç
 
 ## Instalação
 
-Requer Node.js 22 ou mais novo e Chrome ou Edge. O repositório é privado: peça acesso e entre na sua conta do GitHub antes de clonar.
+Requer Node.js 22 ou mais novo e Chrome ou Edge.
 
 Claude Code, no PowerShell:
 
@@ -60,4 +60,4 @@ Na pasta criada, edite `proposta.json`, `slides.html`, `conteudo.js` e `notas.js
 - [Estilo visual](references/estilo-visual.md)
 - [Fontes e licenças](references/fontes-e-licencas.md)
 
-A fonte Saans incluída é uma versão de teste. Leia as licenças antes de usar com clientes e mantenha este repositório privado.
+A fonte Saans incluída é uma versão de teste, sem licença comercial. Antes de usar com clientes, compre a licença ou troque a fonte, como explica o guia de licenças.
