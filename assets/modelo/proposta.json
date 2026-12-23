@@ -1,0 +1,31 @@
+{
+  "arquivo": "Proposta-Helena-Barcelos",
+  "titulo": "Proposta comercial",
+  "ano": "2026",
+  "indice": "A proposta",
+  "escultura": "imagens/escultura.png",
+  "agradecimento": ["Obrigado,", "Helena."],
+  "cliente": {
+    "nome": "Helena Barcelos",
+    "primeiroNome": "Helena",
+    "sobrenome": "Barcelos",
+    "assinatura": "Aprendizagem & Memória",
+    "avatar": "imagens/avatar.svg"
+  },
+  "autor": {
+    "nome": "Seu Nome",
+    "cargo": "Sua especialidade",
+    "logo": "imagens/logo.svg",
+    "verificado": false
+  },
+  "capitulos": [
+    { "id": "estrategia", "titulo": "Estratégia de|comunicação", "cor": "#91eed7", "arte": "imagens/capa-0.webp", "slides": ["posicionamento", "niveis", "jornada"] },
+    { "id": "identidade", "titulo": "Identidade|visual", "cor": "#c4b2ff", "arte": "imagens/capa-1.webp", "slides": ["identidade", "materiais"] },
+    { "id": "web", "titulo": "Web design e|landing pages", "cor": "#99ccff", "arte": "imagens/capa-2.webp", "slides": ["busca", "paginas"] },
+    { "id": "google", "titulo": "Google e|anúncios", "cor": "#ffbb85", "arte": "imagens/capa-3.webp", "slides": ["google", "anuncios"] },
+    { "id": "redes", "titulo": "Redes sociais|e conteúdo", "cor": "#acdeff", "arte": "imagens/capa-4.webp", "slides": ["redes", "bio", "reel", "abordagens", "publicacao", "pautas", "metricas"] },
+    { "id": "automacoes", "titulo": "Automações|e WhatsApp", "cor": "#8bf4c0", "arte": "imagens/capa-5.webp", "slides": ["whatsapp", "atendimento", "retorno"] },
+    { "id": "plano", "titulo": "Plano de|trabalho", "cor": "#f2cd96", "arte": "imagens/capa-6.webp", "slides": ["prazo", "responsaveis"] },
+    { "id": "valores", "titulo": "Investimento", "cor": "#d8e3de", "arte": "imagens/capa-7.webp", "slides": ["investimento", "oferta"] }
+  ]
+}

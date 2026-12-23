@@ -1,0 +1,4 @@
+interface:
+  display_name: "Proposta comercial animada"
+  short_description: "Propostas em HTML com transições, simulações e painel"
+  default_prompt: "Use $proposta-comercial-animada para criar a proposta deste cliente com os serviços e valores informados."

@@ -1,0 +1,60 @@
+section.identity{background:#090d15;padding-top:144px}
+.brandStory{width:920px;position:relative}
+.brandStory h2{font-size:73px;line-height:1;margin-bottom:40px}
+.principle{display:flex;align-items:flex-start;gap:21px;margin:23px 0 0}
+.principle img{width:37px;filter:brightness(0) invert(90%) sepia(17%) saturate(693%) hue-rotate(106deg)}
+.principle h3{font-size:30px;color:#9de8dc;margin:0 0 6px}
+.principle p{margin:0;font-size:26px;line-height:1.18;max-width:795px;letter-spacing:-.025em}
+
+.testtype{position:absolute;top:0;bottom:0;right:0;width:745px;overflow:hidden;mask-image:linear-gradient(90deg,transparent 10%,#000 55%),linear-gradient(transparent,#000 25% 73%,transparent);mask-composite:intersect;opacity:.47;pointer-events:none}
+.testtype>div{position:absolute;left:85px;top:-115px;width:400px;display:flex;flex-direction:column;rotate:15deg;transform-origin:50% 566px}
+.testtype>div+div{left:512px;top:-158px}
+.testtype svg{width:400px;height:171px;margin-bottom:17px;border-radius:8px}
+@media(prefers-reduced-motion:no-preference){
+.active .testtype>div{animation:brandRoll 42s linear infinite}
+.active .testtype>div+div{animation-direction:reverse;animation-duration:51s}
+@keyframes brandRoll{to{transform:translateY(-50%)}}
+}
+.search .copy{padding-top:13px;width:592px}
+.search .copy h2{font-size:77px;line-height:1.01}
+.search .copy p{font-size:31px;line-height:1.2}
+.search .tabs{display:flex;gap:9px;margin-top:37px}
+.search .copy #routeReason{color:#1745ca;font-size:27px}
+.search .engine{width:785px;top:176px;right:79px}
+.browserStage{height:432px;position:relative;margin-top:22px}
+.browserStage .found{padding:41px 21px}
+#resultLink{display:block;background:none;padding:0;border-radius:0;color:#143ec1;font-size:37px;letter-spacing:-.04em;text-align:left;margin:14px 0}
+#resultLink:hover,.aim #resultLink{text-decoration:underline}
+.writing .found,.opened .found{visibility:hidden}
+.browserStage .pointer{position:absolute;width:54px;top:114px;left:292px;opacity:0;pointer-events:none;filter:drop-shadow(1px 1px white)}
+.destination{position:absolute;inset:0;overflow:hidden;border-radius:21px;background:#152e54;color:white;visibility:hidden;box-shadow:0 18px 50px #17294d20}
+.opened .destination{visibility:visible}
+.url{font-size:20px;letter-spacing:0;background:#e5ebf4;color:#233048;padding:14px 32px}
+.url:before{content:"";display:inline-block;width:10px;height:10px;border-radius:50%;background:#a2adbd;box-shadow:17px 0 #a2adbd,34px 0 #a2adbd;margin-right:63px}
+.destinationBody{padding:36px 39px}
+.destinationBody strong{display:block;font-size:49px;font-weight:500;letter-spacing:-.055em;line-height:1.05;max-width:645px}
+.destinationBody p{font-size:25px;max-width:652px;margin-top:23px;line-height:1.25}
+.destinationBody em{position:absolute;bottom:32px;padding:14px 23px;background:#aff1db;color:#0a3229;border-radius:35px;font-size:22px;font-style:normal}
+[data-page="0"] .destination{background:radial-gradient(ellipse at 100% 95%,#267d72,#0c3532 63%)}
+[data-page="1"] .destination{background:linear-gradient(135deg,#13224d,#234aaa)}
+[data-page="1"] .destinationBody em{background:#deeaff;color:#092578}
+.workshops{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:38px;font-size:23px}
+.workshops div{border-top:1px solid #ffffff75;padding-top:14px}
+.workshops span{display:block;font-size:18px;color:#b9cdff;margin-bottom:9px}
+[data-page="2"] .destination{background:#eee7fa;color:#2f1c4a}
+[data-page="2"] .destinationBody strong{font-size:41px;max-width:680px}
+[data-page="2"] .destinationBody em{background:#492a71;color:#fff}
+.profileChange{display:grid;grid-template-columns:100px 1fr;gap:14px;font-size:22px;line-height:1.2;margin-top:24px}
+.profileChange div{font-weight:500}.profileChange span:first-of-type{text-decoration:line-through;opacity:.65}
+.demo .copy{width:555px;padding-top:0}
+.demo .copy h2{font-size:74px}
+.demo .copy p{font-size:29px;line-height:1.23;margin-top:24px}
+.demo .switch{flex-direction:row;gap:8px}
+.demo .switch button{font-size:24px;padding:13px 19px}
+.demo #intentQuote{color:#1542c7;font-size:32px}
+@media(prefers-reduced-motion:no-preference){
+.aim .pointer{animation:searchClick .85s both}
+@keyframes searchClick{0%{opacity:0;translate:260px 145px}68%{opacity:1;translate:0 0}85%{opacity:1;scale:.76}100%{opacity:1;scale:1}}
+.opened .destination{animation:visit .65s var(--out) both}
+@keyframes visit{from{clip-path:inset(22% 57% 74% 35% round 60px);transform:scale(.93)}to{clip-path:inset(0 round 21px)}}
+}

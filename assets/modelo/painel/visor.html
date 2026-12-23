@@ -1,0 +1,76 @@
+<!doctype html><html lang="pt-BR"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>{{cliente}} · Notas de {{autor}}</title>
+<style>
+/*fontes*/
+*{box-sizing:border-box}body{margin:0;background:#090d14;font:400 clamp(16px,1.36vw,29px)/1.32 Saans,Arial,sans-serif;letter-spacing:-.025em;color:white}
+button,select{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+button:hover,a:hover{opacity:.73}button:focus-visible,select:focus-visible{outline:2px solid #429dff;outline-offset:4px}
+main,.page{--ink:#0b111c;--bg:#f4f7fa;--blue:#123eda;--line:#17254828;--sub:#485469;color:var(--ink);background:var(--bg);min-height:100svh;display:flex;flex-direction:column;padding:0 4.8vw}
+.dark{--bg:#080c12;--ink:#f7faff;--line:#ffffff26;--sub:#b7c2d2;--blue:#8edaff;background:radial-gradient(ellipse at 76% 43%,#112340,transparent 39%),var(--bg)}
+header,footer,.bar,.id,nav,.row{display:flex;align-items:center;gap:1em}header,footer,.bar,.row{justify-content:space-between}
+header,footer{font-size:.96em;min-height:11vh;padding:1em 0}
+.id{gap:.36em;letter-spacing:-.045em;white-space:nowrap}.id img:first-child{width:2.34em;height:2.34em;object-fit:contain;filter:invert(1);background:#faf9f7;padding:.3em;border:1px solid #00000029;border-radius:28%;margin-right:.22em}.id b+img{width:1em}.id span{border-left:1px solid var(--line);padding-left:.7em;margin-left:.4em}
+#launch{background:var(--ink);color:var(--bg);border-radius:3em;padding:.57em 1.12em;font-weight:500}
+#status{color:var(--sub)}#status:before{content:"";display:inline-block;background:currentColor;width:.43em;height:.43em;border-radius:50%;margin:0 .45em .12em 0}#status.live:before{background:#18bc81}
+article{flex:1;display:grid;grid-template-columns:54% 40%;justify-content:space-between;align-items:center;padding:2vh 0 3vh}
+h1,h2,p{margin:0}h1{font-weight:400;font-size:3.32em;line-height:1.02;letter-spacing:-.064em;text-wrap:balance;margin:.32em 0 .58em}
+.dark h1{font-size:4.15em}.kicker{color:var(--blue);font-size:1.08em;letter-spacing:-.035em}
+.say,.ask,.tip{font-size:calc(1.63em * var(--scale,1));letter-spacing:-.037em;line-height:1.24;text-wrap:pretty}
+.ask{margin-top:1.02em;color:var(--blue);font-size:calc(1.34em * var(--scale,1));padding-left:1.45em;position:relative}.ask:before{content:'↗';position:absolute;left:0;top:0}
+.preview{width:100%;aspect-ratio:16/9;display:block;object-fit:contain;border-radius:.54em;box-shadow:0 1em 2em -1em #14254638}
+.dark .preview{height:min(29vw,47vh);aspect-ratio:auto;box-shadow:none;filter:drop-shadow(0 0 2em #428dff22)}
+.tip{margin-top:1.45em;font-size:calc(1.12em * var(--scale,1));line-height:1.36;color:var(--sub);letter-spacing:-.021em}
+.tip b{display:block;color:var(--ink);font-weight:500;margin-bottom:.28em}
+[hidden]{display:none!important}.tip ol{margin:.7em 0 0;padding-left:1.4em}
+.citation{margin-top:1.5em;border-top:1px solid var(--line);padding-top:.85em}.citation p{font-size:1.12em;margin-top:.35em}.citation button,.citation a{color:var(--blue);text-align:left}
+footer{border-top:1px solid var(--line)}footer nav{gap:.75em}#next{color:var(--sub)}.round{border:1px solid var(--line);border-radius:50%;width:2.4em;height:2.4em;font-size:1.08em}#forward{color:var(--bg);background:var(--ink)}
+#jump{position:absolute;inset:0;width:100%;opacity:0}.jump{position:relative;font-size:1.14em;font-weight:500}.jump:focus-within{outline:1px solid var(--blue)}#timer{font-variant-numeric:tabular-nums;min-width:5em}progress{position:fixed;bottom:0;left:0;width:100%;height:3px;appearance:none;border:0}progress::-webkit-progress-bar{background:transparent}progress::-webkit-progress-value{background:var(--blue)}
+dialog{width:min(760px,94vw);background:#f5f7fb;color:#0b111c;padding:2em;border:none;border-radius:1em}dialog::backdrop{background:#02081699;backdrop-filter:blur(9px)}dialog section{margin:1.4em 0;border-top:1px solid #17254830;padding-top:1em}dialog h2{font-weight:400;font-size:2em;letter-spacing:-.05em}dialog small{display:block;margin:.5em 0;color:#415068}a{color:#113ede}dialog .bar{position:sticky;top:-2em;background:#f5f7fb;padding:.7em 0}#print{display:none}
+@media screen and (max-width:1000px){article{display:block;padding:6vw 0}aside{margin-top:2em}.preview{max-width:540px}.dark h1,h1{font-size:3em}header,footer{flex-wrap:wrap}#next{order:3;width:100%}nav{flex-wrap:wrap}.id span{display:none}}
+@media screen and (max-height:800px) and (min-width:1001px){article{padding:1vh 0 2vh}.dark h1{font-size:3.9em}}
+article:has(.citation) h1{font-size:2.88em;margin:.23em 0 .42em}article:has(.citation) .say{font-size:calc(1.49em * var(--scale,1))}.citation{margin-top:1.1em} @page{size:1440px 900px;margin:0}
+@media print{body{print-color-adjust:exact;-webkit-print-color-adjust:exact;font-size:19px}main,dialog{display:none}#print{display:block}.page{height:900px;min-height:0;break-after:page}.page:last-child{break-after:auto}header,footer{min-height:92px}a{text-decoration:none}.page:has(.bibliography) h1{margin:0 0 .35em}.bibliography{font-size:17px;display:grid;grid-template-columns:1fr 1fr;gap:1.25em 4em;margin:auto 0}.bibliography section{border-top:1px solid var(--line);padding-top:1em}.bibliography small{display:block;color:var(--sub);margin:.55em 0}.bibliography h2{display:none}.bibliography p{font-size:1.2em}}
+</style>
+<main><header><div class="id"><img src="{{logo}}" alt=""><b>{{autor}}</b>{{selo}}<span>{{cargo}}</span></div><nav><span id="status">Modo manual</span><button id="timer" title="Iniciar ou pausar">▶ 00:00</button><button id="launch">Abrir apresentação ↗</button></nav></header>
+<article></article>
+<footer><nav><label class="jump"><span id="count"></span><select id="jump" aria-label="Escolher slide"></select></label><button id="minus" aria-label="Diminuir texto">A−</button><button id="plus" aria-label="Aumentar texto">A+</button><button id="sources">Estudos ↗</button><button id="help">Ajuda</button></nav><span id="next"></span><nav><button id="prev" class="round" aria-label="Voltar">←</button><button id="forward" class="round" aria-label="Avançar">→</button></nav></footer><progress></progress></main>
+<dialog><div class="bar"><h2></h2><button onclick="this.closest('dialog').close()">Fechar ×</button></div><div id="refs"></div></dialog><div id="print"></div>
+<script>
+/*dados*/
+const $=s=>document.querySelector(s),pad=n=>String(n).padStart(2,'0'),total=slides.length
+let pos=0,win=null,live=false,offset=0,start=null,zoom=1
+$('progress').max=total;$('#sources').hidden=!Object.keys(refs).length
+const cite=r=>'<section><h2>Para citar</h2><p>'+r.citacao+'</p><small>'+r.contexto+'</small><a href="'+r.url+'" rel="noopener" target="_blank">'+r.nome+' ↗</a></section>'
+const content=(i,step='',paper=false)=>{
+const n=slides[i],keys=n.fontes||[],ultima=n.imagens.length-1
+// No papel, slides com etapas mostram a última foto. Ao vivo, acompanham a etapa.
+const src=n.imagens[Math.min(ultima,step!==''&&n.etapas?+step:ultima)]
+const cue=step!==''&&n.etapas?n.etapas[+step]:step
+return `<div><div class="kicker">${n.numero?'Capítulo '+pad(n.numero):n.capitulo}</div><h1>${n.titulo}</h1><p class="say">${n.fala}</p>${n.pergunta?`<p class="ask">${n.pergunta}</p>`:''}
+${keys.length?'<div class="citation">'+(paper?'<a href="'+refs[keys[0]].url+'">'+refs[keys[0]].nome+' ↗</a>':'<button onclick="study()">'+refs[keys[0]].nome+' ↗'+(keys.length>1?'  (+'+(keys.length-1)+')':'')+'</button>')+'<p>'+refs[keys[0]].citacao+'</p></div>':''}</div>
+<aside><img class="preview" src="${src}" alt=""><div class="tip"><b class="cue">${cue||'Condução'}</b>${n.conducao}${paper&&n.etapas?'<ol start="0">'+n.etapas.map(e=>'<li>'+e+'</li>').join('')+'</ol>':''}</div></aside>`
+}
+function draw(i,step=''){
+ const change=i!==pos
+ pos=Math.min(total-1,Math.max(i,0))
+ $('main').classList.toggle('dark',slides[pos].escuro)
+ $('article').innerHTML=content(pos,step)
+ $('#count').textContent=pad(pos+1)+' / '+total+(live?'':' ⌄')
+ $('#jump').value=pos;$('progress').value=pos+1
+ $('#next').textContent=pos===total-1?'Fim da apresentação':'A seguir · '+slides[pos+1].titulo
+ if(change){window.scrollTo(0,0);if(!matchMedia('(prefers-reduced-motion:reduce)').matches)$('article').animate([{transform:'translateY(9px)',opacity:.6},{}],{duration:220})}
+}
+$('#jump').innerHTML=slides.map((n,i)=>'<option value="'+i+'">'+pad(i+1)+'   '+n.titulo+'</option>').join('')
+$('#jump').onchange=e=>{draw(+e.target.value);e.target.blur()}
+function popup(title,body){$('dialog h2').textContent=title;$('#refs').innerHTML=body;$('dialog').showModal();$('dialog').scrollTop=0}
+function study(all=false){const keys=slides[pos].fontes||[];popup(all?'Fontes e estudos':'Para citar agora',(all?Object.keys(refs):keys).map(k=>cite(refs[k]).replace('<h2>Para citar</h2>','')).join(''))}
+$('#help').onclick=()=>popup('Segundo monitor','<section>Abra a apresentação pelo botão no topo. Mova a janela dos slides para a tela de exibição. Compartilhe apenas essa janela.</section><section>Use ← e → em qualquer uma das janelas. Home volta ao início. Em modo manual, clique no número do slide para saltar entre as notas.</section><section>A miniatura é uma referência estática. O texto em negrito acompanha as etapas ao vivo. Clique no relógio para iniciar ou pausar.</section><section>A seta azul destaca a pergunta sugerida. Clique na fonte para consultar o contexto do estudo. Ctrl + P gera o roteiro completo.</section>')
+function printPages(){
+if($('#print').children.length)return
+const head=$('.id').outerHTML
+const lista=Object.values(refs),paginas=[]
+for(let i=0;i<lista.length;i+=5)paginas.push(lista.slice(i,i+5))
+$('#print').innerHTML=slides.map((n,i)=>'<div class="page '+(n.escuro?'dark':'')+'"><header>'+head+'<span>Roteiro de apresentação</span></header><article>'+content(i,'',true)+'</article><footer>'+cliente+'<span>'+(slides[i+1]?'A seguir · '+slides[i+1].titulo:'Fim da apresentação')+'</span>'+pad(i+1)+' / '+total+'</footer></div>').join('')+paginas.map((grupo,i)=>'<div class="page"><header>'+head+'Fontes e estudos</header><h1>Referências</h1><div class="bibliography">'+grupo.map(cite).join('')+'</div><footer>'+cliente+'<span>Fontes · '+(i+1)+' / '+paginas.length+'</span></footer></div>').join('')
+}
+addEventListener('beforeprint',printPages);setTimeout(printPages,1200)
+/*controles*/
+</script></html>

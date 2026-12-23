@@ -1,0 +1,50 @@
+.brandStory h2{font-size:63px;margin-bottom:32px}
+.principle p{font-size:25px;line-height:1.2;max-width:817px}
+.principle{margin-top:24px}
+.applications .copy{width:703px;padding-top:14px}
+.applications h2{font-size:73px}
+.applications p{font-size:31px}
+.docNav{display:flex;flex-direction:column;align-items:start;margin-top:36px;gap:6px}
+.docNav button{font-size:28px;letter-spacing:-.03em;color:#606978;background:none;padding:11px 0}
+.docNav button[aria-pressed=true]{color:#153cd3}
+.docNav button[aria-pressed=true]:after{content:' ↗'}
+.sheets{position:absolute;top:140px;right:160px;width:462px;height:620px;perspective:1600px}
+.sheet{position:absolute;inset:0;background:#fffefa;color:#233d43;padding:38px 37px;box-shadow:0 14px 60px #23304730;transition:transform .85s var(--out),opacity .45s;letter-spacing:-.02em;overflow:hidden}
+.sheet[data-pos="0"]{transform:rotate(-3deg);z-index:2}
+.sheet[data-pos="1"]{transform:translate(76px,-12px) rotate(8deg) scale(.91);z-index:1}
+.sheet[data-pos="2"]{transform:translate(-74px,11px) rotate(-12deg) scale(.9);z-index:0}
+.letterMark{display:flex;align-items:center;gap:11px;font:30px/1.1 bodoni-moda;letter-spacing:-.05em}
+.letterMark svg{width:55px;height:55px}
+.letterMark span{display:block;font:15px Saans;letter-spacing:.03em}
+.docTitle{font:500 27px/1.15 Saans;letter-spacing:-.04em;margin:72px 0 25px}
+.sheet p{font-size:20px;line-height:1.38;margin:19px 0;letter-spacing:-.017em}
+.sheet0 p:last-of-type{font:35px great-vibes;margin-top:34px}
+.sheet1{background:#193e45;color:#fbf5e9}
+.sheet1 .docTitle{font:56px/1.03 bodoni-moda;margin-top:80px}
+.sheet1 p:last-of-type{color:#c6ece2}
+.sheet2{background:#d7ece6}
+.sheet2 .docTitle{font:42px/1.1 bodoni-moda}
+.sheet2 p{border-top:1px solid #193e4560;padding-top:14px}
+.docFoot{position:absolute;left:37px;right:37px;bottom:30px;border-top:1px solid currentColor;padding-top:13px;font-size:16px}
+.network h2{font-size:72px}
+.network .duo{margin-top:45px}
+.network .duo p{margin-top:20px;font-size:27px;line-height:1.24}
+.network .duo p+p{color:#a4e6d5;font-size:24px}
+.bioPitch{width:818px}
+.bioPitch h2{font-size:72px}
+.bioPitch p{font-size:28px;line-height:1.23;margin:23px 0 0}
+.bioPitch h3{margin:32px 0 0;font-size:33px}
+.bioPitch h3+p{margin-top:10px}
+.bioStat{display:flex;align-items:center;gap:27px;margin:22px 0;border-block:1px solid #c6cdd7;padding:15px 0}
+.bioStat b{font-size:85px;color:#123bcf;line-height:1.08}
+.bioStat p{margin:0;font-size:25px}
+.igdemo aside{max-width:950px}
+.framecopy strong{font-size:41px;line-height:1.16;letter-spacing:-.034em;text-wrap:balance}
+.framecopy p{line-height:1.28;margin-top:28px}
+.framecopy small{line-height:1.28}
+.linkedin .copy h2{font-size:73px}
+.offer #monthly{font-size:33px;line-height:1.22}
+.offer #monthly strong{font-size:74px;margin:22px 0 26px;color:#b8edcd}
+.offer #monthly p{font-size:26px;line-height:1.28;max-width:560px}
+.fees .items div{padding:13px 0}
+#brand i+small{margin-left:9px}

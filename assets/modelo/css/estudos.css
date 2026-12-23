@@ -1,0 +1,8 @@
+.objeto{position:absolute;width:646px;height:646px;right:96px;top:124px;background:var(--art) center/contain no-repeat;mask-image:linear-gradient(transparent,#000 4% 96%,transparent),linear-gradient(90deg,transparent,#000 4% 96%,transparent);mask-composite:intersect}
+
+.divider:nth-child(even) .objeto{--spin:-1}
+@media(prefers-reduced-motion:no-preference){
+.active .objeto{animation:assemble .98s var(--out) backwards,hoverArt 5.6s 1s ease-in-out infinite alternate}
+@keyframes assemble{from{opacity:0;transform:perspective(1300px) rotateY(calc(48deg * var(--spin,1))) scale(.66) translateY(64px)}}
+@keyframes hoverArt{to{transform:perspective(1500px) translateY(-23px) rotateZ(calc(4deg * var(--spin,1))) rotateY(-9deg)}}
+}

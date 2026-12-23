@@ -1,0 +1,10 @@
+section.outgoing{display:block;pointer-events:none;z-index:0}
+section.active{z-index:1}
+section.transit{background:transparent!important}
+.sceneGround{position:absolute;inset:0;pointer-events:none;z-index:-4}
+#deck .active:not(.cover) :is(h2,article,.phone,.mac,.papers,.movie,.post,.chat,.hub,.acrylic,.gprofile>*,.signature,.part,.track,.divider h2 em){animation:none}
+#deck .divider.active .objeto{animation:hoverArt 5.6s 1s ease-in-out infinite alternate}
+#deck .active .depth{animation-delay:.24s}
+#deck .active .digit em{animation-delay:calc(.24s + var(--j)*45ms)}
+
+#deck:has(.outgoing){background:#0b0e14}

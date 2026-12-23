@@ -1,0 +1,51 @@
+#chapter{pointer-events:auto;background:transparent;padding:9px 0;font-size:23px}
+#chapter:hover{text-decoration:underline;text-underline-offset:7px}
+.agenda>div{display:grid;grid-template-columns:1fr 1fr;column-gap:75px;grid-auto-flow:column;grid-template-rows:repeat(4,1fr);margin-top:64px}
+.agenda button{display:flex;gap:28px;align-items:center;background:none;font-size:40px;letter-spacing:-.045em;padding:31px 0;border-radius:0;border-top:1px solid #c0c5cd;text-align:left}
+.agenda button span{font-size:21px;color:#546073;letter-spacing:0}
+.agenda button i{font-style:normal;margin-left:auto;font-size:29px}
+.agenda button:is(:hover,:focus-visible){color:#124af0}
+.divider{background:radial-gradient(ellipse at 83% 48%,color-mix(in srgb,var(--tint) 10%,#08090b),#08090b 55%);padding-top:296px}
+
+.divider h2{font-size:121px;letter-spacing:-.067em;line-height:1.03;position:relative;text-wrap:nowrap;margin-top:24px}
+.divider h2 span{display:block;overflow:hidden;padding:0 .06em .15em;margin:0 0 -.15em -.06em}
+.divider h2 em{display:block;font-style:normal}
+.divider .part{font-size:30px;color:var(--tint)}
+.track{display:flex;gap:10px;position:absolute;bottom:160px}
+.track i{width:31px;height:3px;background:#46494e}.track i.now{background:var(--tint);width:70px}
+main:has(.divider.active:not(.leaving)) #chapter{visibility:hidden}
+.awareness h2{font-size:79px}.awareness>p{margin-top:18px;color:#a7b0be;font-size:23px}
+.stages{display:flex;gap:0;margin-top:60px}
+.stages button{display:flex;gap:13px;align-items:baseline;flex:1;color:#adb4c0;font-size:32px;letter-spacing:-.035em;padding:18px 0 21px;border:0;border-bottom:2px solid #393c42}
+.stages button span{font-size:19px;letter-spacing:0}.stages button:is(:hover,:focus-visible){color:white;background:transparent}
+.stages button[aria-pressed=true]{color:#94e7d7;border-color:currentColor}
+#definition{font-size:28px;margin-top:22px;color:#c1c8d3}
+.example{display:grid;grid-template-columns:1.08fr 1fr;background:none;margin:72px 0 0;padding:0;align-items:start;gap:108px}
+.example small{display:block;color:#94e7d7;font-size:23px;margin-bottom:18px}
+.example q{display:block;font-size:56px;line-height:1.06;letter-spacing:-.046em;width:auto;quotes:"“" "”"}
+.example p{font-size:36px;line-height:1.19;margin:0;max-width:610px}
+section.fees{background:#f2f1ed;--key:#222}.fees .items .sum{color:#1e544b}.fees .reveal{background:#242625;color:white}
+section.offer{background:radial-gradient(ellipse at 90% 10%,#242b29,#101211 66%);--key:#b4d7c8}
+.offer .reveal{color:#181b19;background:#f2f1ed}.offer .reveal:hover,.fees .reveal:hover{background:#c6e7d8;color:#162522}
+.offer #package strong{color:#c2e4d3}.offer .recurring strong{font-size:64px}
+.thanks{background:#0a0a0a;isolation:isolate}
+
+.thanks h2{font-size:152px;letter-spacing:-.07em;position:absolute;left:99px;top:368px;line-height:.94}
+.thanks .signature{position:absolute;top:727px;left:106px;display:flex;align-items:center;gap:10px;font-size:32px;letter-spacing:-.035em;font-weight:700}
+.signature img{width:34px}.signature span{font-size:26px;letter-spacing:-.02em;font-weight:400;border-left:1px solid #777;margin-left:10px;padding-left:20px;color:#d5d6da}
+.depth{position:absolute;top:96px;left:100px;width:220px;height:241px;transform-style:preserve-3d;transform:perspective(900px) rotateY(-22deg) rotateX(10deg) rotateZ(-7deg)}
+.depth i{position:absolute;inset:0;mask:url({{logo}}) center/contain no-repeat;transform:translateZ(calc(var(--z)*.95px));background:linear-gradient(135deg,#243135,#dde9ed 24%,#46505a 35%,#181d24 46%,#8aa2ad 63%,#485464 72%,#ecf7ff 84%)}
+.depth i:last-child{background:linear-gradient(115deg,#91a4ae,#fcffff 22%,#9aacb6 42%,white 52%,#718693 58%,#fff 77%);background-size:145% 100%}
+main:has(.thanks.active:not(.leaving)) header,main:has(.thanks.active:not(.leaving)) #label{visibility:hidden}
+@media(prefers-reduced-motion:no-preference){
+ .active.divider h2{animation:none}
+ .active.divider h2 em{animation:unmask .95s cubic-bezier(.18,.8,.24,1) calc(.14s + var(--line)*.1s) both}
+ .active.divider .part,.active.divider .track,.active.thanks .signature{animation:rise .7s var(--out) .32s both}
+ .active .depth{animation:turnmark 2.3s cubic-bezier(.16,.82,.27,1) both}
+ .active .depth i:last-child{animation:gleam 2.4s ease-in-out both}
+ 
+ @keyframes unmask{from{transform:translateY(120%)}}
+ @keyframes turnmark{from{transform:perspective(900px) rotateY(102deg) rotateX(19deg) rotateZ(12deg);opacity:0}}
+ @keyframes gleam{from{background-position:100% 0}to{background-position:0% 0}}
+ 
+}

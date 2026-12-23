@@ -1,0 +1,61 @@
+.journey{--accent:#144aca;--wash:#e3edff}
+.journey[data-market="1"]{--accent:#006957;--wash:#d3f5eb}
+.journey h2{font-size:80px}
+.journey .person{position:absolute;right:76px;top:177px;display:flex;gap:10px}
+.person button{border-radius:44px;padding:15px 25px;background:#e4e6ea;font-size:24px}
+.person [aria-pressed=true]{background:var(--accent);color:white}
+#who{margin-top:19px;font-size:33px;color:var(--accent)}
+.journey[data-market="2"]{--accent:#6638a2;--wash:#ece4fa}
+.trail{display:grid;grid-template-columns:repeat(var(--count),1fr);gap:38px;margin-top:36px}
+.stop{position:relative}
+.stop>span{position:relative;display:grid;place-items:center;width:81px;height:81px;background:white;border:1px solid #c7cedb;border-radius:24px}
+.stop img{width:46px;height:46px}
+.stop:before{content:'';position:absolute;top:39px;left:40px;right:-78px;height:3px;background:#d6dce4}
+.stop:not(:last-child):after{content:'';position:absolute;top:39px;left:40px;right:-78px;height:3px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .32s ease}
+.stop:last-child:before{display:none}
+.stop.linked:after{transform:scaleX(1)}
+.stop>span{z-index:1}
+.stop:not(.seen)>span{background:#d2d9e2;transform:scale(.15);border-radius:50%}
+.stop:not(.seen) :is(h3,p,img){visibility:hidden}
+.stop.current span{background:var(--wash);border-color:var(--accent);box-shadow:0 0 0 6px var(--wash)}
+.stop.current h3{color:var(--accent)}
+.stop h3{font-size:32px;color:var(--ink);margin:18px 0 10px}
+.stop p,.credit p{font-size:25px;margin:0;line-height:1.18;letter-spacing:-.023em}
+.credit{position:absolute;top:592px;left:76px;right:76px;display:grid;grid-template-columns:1fr auto;align-items:center;gap:70px;border-top:1px solid #abb8c6;padding-top:23px}
+.credit h3{color:var(--accent);font-size:31px;margin-bottom:12px}
+.credit p{max-width:980px}
+.advanceStory{background:var(--wash);color:var(--accent);padding:16px 25px;font-size:23px;border-radius:40px}
+.credit.summary{grid-template-columns: .88fr 1.12fr;align-items:start;gap:48px}
+.award,.impact,.impact>div{display:flex;align-items:center;gap:14px}
+.award strong{font-weight:500;font-size:34px;letter-spacing:-.04em;white-space:nowrap}
+.award span{font-size:23px;max-width:200px;margin-left:13px;border-left:1px solid #b8bfcc;padding-left:20px}
+.award img{width:56px;height:56px}
+.impact>div{gap:0;margin-left:10px}
+.impact img{width:52px;height:52px;object-fit:contain;padding:9px;background:white;border:1px solid #dae0e9;border-radius:50%;margin-left:-10px}
+.impact p{font-size:24px}
+@media(prefers-reduced-motion:no-preference){
+.stop.seen span{animation:contactIn .42s var(--out) .2s backwards}
+.stop.seen :is(h3,p){animation:contactText .35s var(--out) .25s backwards}
+.stop:first-child>*{animation-delay:0s!important}
+.summary .impact img{animation:contactIn .55s var(--out) backwards}
+.summary .award{animation:contactText .4s var(--out) backwards}
+@keyframes contactIn{from{scale:.13;opacity:0}70%{scale:1.08}to{scale:1;opacity:1}}
+@keyframes contactText{from{opacity:0;translate:0 14px}}
+}
+.ref .copy{width:790px;padding-top:0}
+
+.ref .copy h2{font-size:86px}
+.ref .copy p{font-size:31px;line-height:1.21;max-width:765px;margin-top:15px}
+.ref .copy h3{font-size:35px;margin:41px 0 0}
+
+.studio{position:absolute;right:20px;top:0;height:900px;width:790px;touch-action:none;background:radial-gradient(ellipse at 60% 50%,#172c57,transparent 69%)}
+.sketch{position:absolute;left:35px;right:92px;top:183px}
+.sketch div{height:105px;display:flex;align-items:center;position:relative;border-top:1px solid #ffffff32;color:#b2c5e0;font-size:53px;letter-spacing:-.055em;transition:color .16s,translate .2s}
+.sketch div:last-child{border-bottom:1px solid #ffffff32}
+.sketch .lit{color:white;translate:12px 0}
+.sketch .lit:before{content:'';position:absolute;left:-28px;width:12px;height:12px;border-radius:50%;background:#91ebff;box-shadow:0 0 18px #248fff}
+.studio img{position:absolute;left:0;top:0;width:212px;pointer-events:none;transform:translate(var(--px,420px),var(--py,354px)) rotate(34deg);transition:transform 85ms linear}
+
+@media(prefers-reduced-motion:reduce){.stop:after{transition:none!important}}
+.award span{max-width:270px}
+.award em{font-size:42px;display:block;color:var(--accent);font-style:normal;line-height:1;letter-spacing:-.045em}
